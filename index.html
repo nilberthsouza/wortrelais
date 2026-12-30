@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wortrelais · Alemão técnico para proteção e energia</title>
-<meta name="description" content="Wortrelais: vocabulário e frases em alemão técnico para sistemas elétricos de potência, proteção e engenharia elétrica.">
+<title>Wortrelais · Alemão e japonês técnico para proteção e energia</title>
+<meta name="description" content="Wortrelais: vocabulário e frases em alemão e japonês técnico para sistemas elétricos de potência, proteção e engenharia elétrica.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111a20'/%3E%3Cpath d='M16 4v7M16 21v7' stroke='%23ffb627' stroke-width='3'/%3E%3Cpath d='M16 11l7 9' stroke='%2335e08a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#/" aria-label="Wortrelais Startseite">
+  <a class="brand" href="#/" aria-label="Wortrelais">
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0b1115" stroke="#2c3a45"/><path d="M16 4v7M16 21v7" stroke="#ffb627" stroke-width="3"/><path d="M16 11l7 9" stroke="#35e08a" stroke-width="3" stroke-linecap="round"/></svg>
     <span>WORT<b>RELAIS</b></span>
   </a>
-  <nav>
-    <a href="#/" data-nav="home">Schaltwarte</a>
-    <a href="#/review" data-nav="review">Wiederholung</a>
-    <a href="#/settings" data-nav="settings">Einstellungen</a>
-  </nav>
+  <div class="top-right">
+    <nav>
+      <a href="#/" data-nav="home">Schaltwarte</a>
+      <a href="#/review" data-nav="review">Wiederholung</a>
+      <a href="#/settings" data-nav="settings">Einstellungen</a>
+    </nav>
+    <details class="langmenu" id="langmenu">
+      <summary aria-label="Sprache / 言語 / Idioma"><span class="gl" aria-hidden="true">文A</span><span id="langcur">Deutsch</span><span class="car" aria-hidden="true">▾</span></summary>
+      <ul id="langlist"></ul>
+    </details>
+  </div>
 </header>
 <main id="app" tabindex="-1"></main>
-<footer class="foot">Wortrelais · Fachdeutsch für Netzschutz &amp; Energietechnik · Lernstand bleibt lokal im Browser</footer>
-<script src="js/data.js"></script>
+<footer class="foot" id="foot"></footer>
+<script src="js/data.de.js"></script>
+<script src="js/data.ja.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

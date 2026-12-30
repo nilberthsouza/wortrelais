@@ -236,3 +236,40 @@ h2 { font-size: 22px; }
 .bays { row-gap: 0; }
 .flipper::before, .flipper::after { display: none; }
 .face { align-content: center; }
+
+/* Sprachmenü */
+.top-right { display: flex; align-items: center; gap: 10px; }
+.langmenu { position: relative; }
+.langmenu summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14px; user-select: none; }
+.langmenu summary::-webkit-details-marker { display: none; }
+.langmenu summary:hover, .langmenu[open] summary { border-color: var(--amber); }
+.langmenu .gl { font-family: var(--mono); font-size: 12px; color: var(--amber); letter-spacing: .02em; }
+.langmenu .car { color: var(--dim); font-size: 11px; }
+.langmenu ul { position: absolute; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; min-width: 190px; background: var(--panel-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,.5); z-index: 30; }
+.langmenu li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 10px; border: 0; background: transparent; border-radius: 6px; text-align: left; font-size: 15px; }
+.langmenu li button b { font-family: var(--mono); font-size: 12px; color: var(--dim); width: 22px; }
+.langmenu li button:hover { background: var(--inset); }
+.langmenu li button.on { color: var(--amber); }
+.langmenu li button.on b { color: var(--amber); }
+
+/* Japanisch: Furigana, Schrift, Akzentfarbe (Sakura) */
+ruby { ruby-position: over; }
+rt { font-size: .46em; font-weight: 400; color: var(--amber); letter-spacing: .04em; font-family: var(--sans); }
+html[data-lang="ja"] body { font-family: "Bahnschrift", "Yu Gothic UI", "Meiryo UI", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; }
+html[data-lang="ja"] { --amber: #ff9db8; --amber-dim: #6b3040; }
+html[data-lang="ja"] .btn.primary { color: #2a0a14; }
+html[data-lang="ja"] .busbar:not(.b) { background: linear-gradient(180deg, #ffb3c7, #c2506f); box-shadow: 0 0 14px rgba(255,157,184,.28); }
+html[data-lang="ja"] .seg .v { text-shadow: 0 0 12px rgba(255,157,184,.55); }
+html[data-lang="ja"] .strip i.l1 { background: #6e3446; } html[data-lang="ja"] .strip i.l2 { background: #a94f6b; } html[data-lang="ja"] .strip i.l3 { background: #e57b9c; }
+html[data-lang="ja"] .mini i.f { background: var(--amber); } html[data-lang="ja"] .mini i.f.full { background: var(--green); }
+html[data-lang="ja"] .eyebrow, html[data-lang="ja"] .qlabel { letter-spacing: .08em; }
+html[data-lang="ja"] .hero .copy h1 { line-height: 1.3; }
+.table .de ruby, .big ruby, .qprompt ruby, .opt ruby { ruby-align: center; }
+.qprompt ruby, .big ruby { line-height: 1.9; }
+.opt ruby { line-height: 1.8; }
+.sentences .de, .cloze, .chip { line-height: 1.6; }
+@media (max-width: 560px) { .brand span { display: none; } #langcur { display: none; } }
+.fb .ans { line-height: 2; margin-top: 4px; }
+rt { font-size: .52em; }
+.table td { vertical-align: middle; }
+.table .de { line-height: 1.9; }

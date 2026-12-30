@@ -1,11 +1,26 @@
 # Wortrelais
 
-**Alemão técnico para proteção, sistemas elétricos de potência (SEP) e engenharia elétrica.**
-*Fachdeutsch für Netzschutz und Energietechnik.*
+**Alemão e japonês técnicos para proteção, sistemas elétricos de potência (SEP) e engenharia elétrica.**
+*Fachdeutsch für Netzschutz und Energietechnik · 電力保護・エネルギー技術の専門日本語*
 
 [**▶ Abrir o app**](https://nilberthsouza.github.io/wortrelais/) · sem instalação, sem conta, sem build. Roda direto no navegador.
 
 ![Schaltwarte – tela inicial](docs/home.png)
+
+## Dois idiomas, um painel
+
+O menu no canto superior direito troca o idioma de estudo entre **Deutsch** e **日本語**. Cada idioma tem conteúdo, progresso e tema próprios (o japonês troca o âmbar por rosa-sakura). O progresso de um não mexe no do outro.
+
+![Menu de idioma](docs/langmenu.png)
+
+| | Deutsch | 日本語 |
+|---|---|---|
+| Palavras | 123 | 125 |
+| Frases | 48 | 48 |
+| Cada palavra traz | artigo (der/die/das), plural, tradução | kanji com furigana, leitura em kana, romaji, tradução |
+| Pergunta de "forma" | escolher o artigo | escolher a leitura (kana) |
+| Digitação aceita | `ae/oe/ue/ss` no lugar de `ä/ö/ü/ß` | kanji, hiragana, katakana ou romaji (Hepburn ou Kunrei) |
+| Pronúncia | voz `de-DE` do navegador | voz `ja-JP` do navegador |
 
 ---
 
@@ -37,7 +52,9 @@ Primeiro o vocabulário, depois as frases que usam esse vocabulário. É possív
 | F07 Leittechnik & Betrieb | Automação e operação | *die Schaltwarte*, *die Verriegelung*, *die Sternpunktbehandlung* |
 | F08 Sicherheit | Segurança | *die Spannungsfreiheit*, *die Schrittspannung*, *die Elektrofachkraft* |
 
-**Sätze:** S08 traz as **cinco regras de segurança** (*Freischalten · Gegen Wiedereinschalten sichern · Spannungsfreiheit feststellen · Erden und kurzschließen · Benachbarte Teile abdecken*) em frases, na ordem correta.
+No japonês, os mesmos 8 temas (F01–F08) usam a terminologia de SEP do Japão, por exemplo 遮断器 (disjuntor), 変流器 (TC), 地絡 (falta à terra), 距離リレー (ANSI 21), 差動リレー (ANSI 87) e a sequência de segurança 停電 → 施錠 → 検電 → 短絡接地 → 充電部の防護.
+
+**Sätze / 文:** S08 traz as **cinco regras de segurança** (*Freischalten · Gegen Wiedereinschalten sichern · Spannungsfreiheit feststellen · Erden und kurzschließen · Benachbarte Teile abdecken*) em frases, na ordem correta.
 
 ## Telas
 
@@ -67,9 +84,16 @@ Monte a frase em alemão a partir da tradução, ou complete a palavra que falta
 ![Satzbau](docs/build.png)
 ![Lückentext](docs/cloze.png)
 
+### 日本語
+
+![Japonês – tela inicial](docs/ja-home.png)
+![Japonês – lista com furigana e romaji](docs/ja-unit.png)
+![Japonês – digitação em romaji, kana ou kanji](docs/ja-type.png)
+![Japonês – 文づくり](docs/ja-build.png)
+
 ### Celular
 
-<img src="docs/mobile.png" alt="Versão mobile" width="280">
+<img src="docs/mobile.png" alt="Versão mobile (Deutsch)" width="260"> <img src="docs/ja-mobile.png" alt="Versão mobile (日本語)" width="260">
 
 ## Como a repetição funciona
 
@@ -98,16 +122,19 @@ Abrir o `index.html` direto no navegador também funciona.
 ## Estrutura
 
 ```
-index.html        casca da página
-css/style.css     tema "painel de relé"
-js/data.js        todo o conteúdo (palavras e frases)
-js/app.js         roteador, estudo, provas e persistência
+index.html        casca da página e menu de idioma
+css/style.css     tema "painel de relé" (+ variante japonesa)
+js/data.de.js     conteúdo em alemão (palavras e frases)
+js/data.ja.js     conteúdo em japonês (palavras e frases)
+js/app.js         roteador, estudo, provas, i18n da interface e persistência
 docs/             imagens do README
 ```
 
 ## Adicionar vocabulário
 
-Tudo está em [`js/data.js`](js/data.js). Cada palavra é uma linha:
+O conteúdo fica em [`js/data.de.js`](js/data.de.js) e [`js/data.ja.js`](js/data.ja.js). Cada palavra é uma linha.
+
+Alemão:
 
 ```js
 //  artigo   palavra             plural               português                       nota (opcional)
@@ -115,9 +142,19 @@ Tudo está em [`js/data.js`](js/data.js). Cada palavra é uma linha:
 ["", "auslösen", "–", "atuar / disparar (trip)", "Perfekt: hat ausgelöst"],  // verbo: artigo vazio
 ```
 
-Frases ficam em `phrases[].items` como `["frase em alemão", "tradução em português"]`. Cada módulo de frases aponta para o módulo de vocabulário que o destrava (`needs`).
+Japonês (a leitura em kana é obrigatória; para palavras em katakana repita a própria palavra; o romaji é gerado automaticamente):
 
-Correções de tradução ou de terminologia são bem-vindas, principalmente de quem trabalha com proteção em ambiente alemão. As equivalências em português seguem o uso comum em SEP no Brasil.
+```js
+//  表記       よみ            português                          nota (opcional)
+["変流器", "へんりゅうき", "transformador de corrente (TC)", "CT"],
+["インターロック", "インターロック", "intertravamento"],
+```
+
+Frases ficam em `phrases[].items` como `["frase", "tradução em português"]`. No japonês, separe os blocos (bunsetsu) com espaço: os espaços só definem as peças do exercício de montar a frase e não aparecem no texto. Cada módulo de frases aponta para o módulo de vocabulário que o destrava (`needs`).
+
+Para adicionar outro idioma, crie `js/data.xx.js`, registre-o em `LANGS` no `app.js` e inclua as strings da interface em `L`.
+
+Correções de tradução ou de terminologia são bem-vindas, principalmente de quem trabalha com proteção em ambiente alemão ou japonês. As equivalências em português seguem o uso comum em SEP no Brasil.
 
 ## Aviso
 

@@ -4,7 +4,7 @@
  * Artikel "" = Verb / Adjektiv. Plural "–" = ohne gebräuchlichen Plural.
  * Sätze:  [Deutsch, Português]
  */
-window.DATA = {
+window.DATA_DE = {
   vocab: [
     {
       id: "v1", code: "F01", title: "Grundgrößen", pt: "Grandezas elétricas",
